@@ -109,9 +109,11 @@ def fetch(before=None):
 
 def main():
     cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
+    print("Cutoff (UTC):", cutoff.isoformat(timespec="seconds"))
     items, before = {}, None
-    for _ in range(40):                       # at most 40 pages (~20 posts each)
+    for page in range(1, 41):                 # at most 40 pages (~20 posts each)
         msgs = fetch(before).select("div.tgme_widget_message[data-post]")
+        print(f"Page {page} (before={before}): {len(msgs)} posts")
         if not msgs:
             break
         ids, oldest = [], None
@@ -124,6 +126,7 @@ def main():
             oldest = dt if oldest is None else min(oldest, dt)
             if dt >= cutoff and (item := parse(m, pid, dt)):
                 items[pid] = item
+        print(f"  oldest post on page: {oldest}, vacancies kept so far: {len(items)}")
         if oldest and oldest < cutoff:
             break
         before = min(ids); time.sleep(1)
