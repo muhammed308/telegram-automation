@@ -4,58 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ta’lim vakansiyalari</title>
-<meta name="claude:search" content="Telegram mini app listing education job vacancies from the EduStaffs channel for the last 7 days, with search, city and period filters, and call or message buttons for each employer.">
+<meta name="claude:search" content="Telegram mini app showing the 25 newest education job vacancies from the EduStaffs channel in Uzbekistan. Minimal Apple-style cards in green, with search, city chips, and call or Telegram buttons for each employer.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:var(--tg-theme-bg-color,#fbfbf8);--fg:var(--tg-theme-text-color,#1c2420);--hint:var(--tg-theme-hint-color,#667069);--card:var(--tg-theme-secondary-bg-color,#eef2ee);--acc:var(--tg-theme-button-color,#0f766e);--accfg:var(--tg-theme-button-text-color,#fff);--line:rgba(120,130,125,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{--bg:var(--tg-theme-bg-color,#141a17);--fg:var(--tg-theme-text-color,#e8eee9);--hint:var(--tg-theme-hint-color,#8d9a92);--card:var(--tg-theme-secondary-bg-color,#1e2823)}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 14px 10px;border-bottom:1px solid var(--line);z-index:5}
-h1{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.01em}
-h1 small{font-weight:400;color:var(--hint);font-size:13px;margin-left:6px}
-input,select{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-input:focus-visible,select:focus-visible,.btn:focus-visible,summary:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:8px;margin-top:8px;align-items:center}
-.row select{flex:1;min-width:0}
-.chips{display:flex;gap:6px}
-.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:7px 12px;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-main{padding:4px 14px 28px;max-width:720px;margin:0 auto}
-h2{font-size:13px;font-weight:600;color:var(--hint);margin:20px 2px 8px}
-article{background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:10px}
-article h3{margin:0;font-size:16px;line-height:1.3}
-.emp{color:var(--hint);font-size:13.5px;margin-top:2px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 2px;font-size:13.5px}
-.meta b{font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.btn{display:inline-block;text-decoration:none;font-size:13.5px;border:1px solid var(--acc);color:var(--acc);border-radius:9px;padding:7px 11px}
-.btn.p{background:var(--acc);color:var(--accfg)}
-.btn.g{border-color:var(--line);color:var(--hint)}
-details{margin-top:10px;font-size:14px}
-summary{color:var(--hint);cursor:pointer;font-size:13.5px}
-.txt{white-space:pre-line;margin-top:8px;overflow-wrap:anywhere}
-.time{font-size:12.5px;color:var(--hint);float:right;margin-left:8px}
-.empty,.foot{color:var(--hint);text-align:center;margin:28px 0;font-size:13.5px}
+:root{--green:#0a7b4b;--green-fill:#0a7b4b;--green-text:#0a7b4b;--green-soft:rgba(10,123,75,.10);
+  --bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--hint:#6e6e73;--line:rgba(0,0,0,.08);--field:rgba(120,120,128,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.04);
+  box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--green-fill:#18a064;--green-text:#3dd48c;--green-soft:rgba(61,212,140,.14);
+  --bg:#000;--card:#1c1c1e;--fg:#f5f5f7;--hint:#98989d;--line:rgba(255,255,255,.10);--field:rgba(120,120,128,.24);--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.hero{padding:calc(env(safe-area-inset-top,0px) + 30px) 0 18px}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
+.sub{margin:8px 0 0;color:var(--hint);font-size:17px;letter-spacing:-.01em}
+.bar{position:sticky;top:0;z-index:10;padding:10px 0 12px;margin:0 -18px;
+  background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.bar>*{margin-left:18px;margin-right:18px}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--hint)}
+input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--field);border:0;border-radius:12px;padding:10px 14px 10px 37px;outline:0}
+input::placeholder{color:var(--hint)}
+input:focus-visible{box-shadow:0 0 0 2px var(--green-fill)}
+.cities{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cities::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14.5px;border:0;background:var(--field);color:var(--fg);border-radius:980px;padding:7px 15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green-fill);color:#fff}
+.chip:focus-visible,.pill:focus-visible,summary:focus-visible,.lnk:focus-visible{outline:2px solid var(--green-fill);outline-offset:2px}
+h2{margin:30px 2px 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+article{background:var(--card);border-radius:22px;padding:22px 22px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+h3{margin:0;font-size:21px;line-height:1.2;font-weight:650;letter-spacing:-.018em}
+time{flex:none;color:var(--hint);font-size:14px;padding-top:3px}
+.emp{color:var(--hint);font-size:16px;margin-top:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:18px 0 0;font-size:15.5px}
+dt{color:var(--hint)}
+dd{margin:0;overflow-wrap:anywhere}
+dd.pay{color:var(--green-text);font-weight:600}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;margin-top:20px}
+.pill{display:inline-block;text-decoration:none;font-size:15px;font-weight:500;border-radius:980px;padding:9px 18px;background:var(--green-soft);color:var(--green-text);transition:transform .12s}
+.pill.fill{background:var(--green-fill);color:#fff}
+.pill:active{transform:scale(.97)}
+.lnk{color:var(--green-text);text-decoration:none;font-size:15px;padding:6px 8px}
+.lnk::after{content:" ›";font-size:1.1em}
+details{margin-top:12px}
+summary{list-style:none;cursor:pointer;color:var(--green-text);font-size:15px;display:inline-block;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ›";display:inline-block;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+.txt{white-space:pre-line;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--fg);overflow-wrap:anywhere}
+.empty,.foot{color:var(--hint);text-align:center;margin:40px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.pill,summary::after{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Ta’lim vakansiyalari <small id="count"></small></h1>
-  <input id="q" type="search" placeholder="Qidirish: lavozim, maktab, fan…" aria-label="Qidirish">
-  <div class="row">
-    <select id="city" aria-label="Shahar"></select>
-    <div class="chips" id="days">
-      <button class="chip" data-d="1" aria-pressed="false">Bugun</button>
-      <button class="chip" data-d="3" aria-pressed="false">3 kun</button>
-      <button class="chip" data-d="7" aria-pressed="true">7 kun</button>
-    </div>
+<div class="wrap">
+  <div class="hero">
+    <h1>Ta’lim vakansiyalari</h1>
+    <p class="sub" id="sub">Yuklanmoqda…</p>
   </div>
-</header>
-<main><div id="list"></div><p class="foot" id="foot"></p></main>
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+      <input id="q" type="search" placeholder="Lavozim, maktab yoki fan" aria-label="Qidirish">
+    </div>
+    <div class="cities" id="cities"></div>
+  </div>
+  <main><div id="list"></div><p class="foot" id="foot"></p></main>
+</div>
 <script>
 const tg=window.Telegram&&Telegram.WebApp, inTg=!!(tg&&tg.initData);
-if(tg){tg.ready();tg.expand();}
+const dark=inTg?tg.colorScheme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+document.documentElement.dataset.theme=dark?"dark":"light";
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor(dark?"#000000":"#f5f5f7");tg.setBackgroundColor(dark?"#000000":"#f5f5f7")}catch(e){}}
 const MONTHS=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -65,45 +87,47 @@ const dayLabel=k=>{const n=Math.round((dayKey(Date.now())-k)/864e5);if(n<=0)retu
 const hhmm=d=>new Date(d).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const fmtPhone=p=>p.replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/,"+998 $1 $2 $3 $4");
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return"havola"}};
-let DATA=[],S={q:"",city:"",days:7};
+let DATA=[],S={q:"",city:""};
 
 function card(v){
-  const b=[];
-  v.phones.forEach(p=>b.push(`<a class="btn p" href="tel:${esc(p)}">📞 ${esc(fmtPhone(p))}</a>`));
-  v.telegram.forEach(t=>b.push(`<a class="btn ${v.phones.length?"":"p"}" data-open href="${esc(t.url)}" target="_blank" rel="noopener">✈️ @${esc(t.user)}</a>`));
-  v.emails.forEach(e=>b.push(`<a class="btn" href="mailto:${esc(e)}">✉️ ${esc(e)}</a>`));
-  v.links.forEach(u=>b.push(`<a class="btn" data-open href="${esc(u)}" target="_blank" rel="noopener">🔗 ${esc(host(u))}</a>`));
-  b.push(`<a class="btn g" data-open href="${esc(v.url)}" target="_blank" rel="noopener">Asl post</a>`);
-  const meta=[v.city&&`📍 ${esc(v.city)}`,v.salary&&`💰 <b>${esc(v.salary)}</b>`,v.hours&&`🕒 ${esc(v.hours)}`].filter(Boolean);
-  return `<article><span class="time">${hhmm(v.date)}</span><h3>${esc(v.title)}</h3>
+  const act=[];
+  v.phones.forEach((p,i)=>act.push(`<a class="pill ${i?"":"fill"}" href="tel:${esc(p)}">${esc(fmtPhone(p))}</a>`));
+  v.telegram.forEach(t=>act.push(`<a class="pill ${v.phones.length?"":"fill"}" data-open href="${esc(t.url)}" target="_blank" rel="noopener">@${esc(t.user)}</a>`));
+  v.emails.forEach(e=>act.push(`<a class="pill" href="mailto:${esc(e)}">${esc(e)}</a>`));
+  v.links.forEach(u=>act.push(`<a class="lnk" data-open href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`));
+  act.push(`<a class="lnk" data-open href="${esc(v.url)}" target="_blank" rel="noopener">Asl post</a>`);
+  const rows=[["Maosh",v.salary,"pay"],["Manzil",v.address||v.city,""],["Vaqt",v.hours,""]].filter(r=>r[1])
+    .map(r=>`<dt>${r[0]}</dt><dd class="${r[2]}">${esc(r[1])}</dd>`).join("");
+  return `<article><div class="top"><h3>${esc(v.title)}</h3><time>${hhmm(v.date)}</time></div>
     ${v.employer?`<div class="emp">${esc(v.employer)}</div>`:""}
-    ${meta.length?`<div class="meta">${meta.map(m=>`<span>${m}</span>`).join("")}</div>`:""}
-    ${v.address?`<div class="emp">${esc(v.address)}</div>`:""}
-    <div class="btns">${b.join("")}</div>
-    <details><summary>To‘liq matn</summary><div class="txt">${esc(v.text)}</div></details></article>`;
+    ${rows?`<dl>${rows}</dl>`:""}
+    <div class="act">${act.join("")}</div>
+    <details><summary>Batafsil</summary><div class="txt">${esc(v.text)}</div></details></article>`;
 }
 function render(){
-  const q=norm(S.q).trim(), from=dayKey(Date.now())-(S.days-1)*864e5;
-  const list=DATA.filter(v=>dayKey(v.date)>=from&&(!S.city||v.city===S.city)&&(!q||v.hay.includes(q)));
+  const q=norm(S.q).trim();
+  const list=DATA.filter(v=>(!S.city||v.city===S.city)&&(!q||v.hay.includes(q)));
   let html="",last=null;
   for(const v of list){const k=dayKey(v.date);if(k!==last){html+=`<h2>${esc(dayLabel(k))}</h2>`;last=k}html+=card(v)}
-  $("#list").innerHTML=html||`<p class="empty">Hech narsa topilmadi. Qidiruvni qisqartiring yoki “7 kun”ni tanlang.</p>`;
-  $("#count").textContent=list.length+" ta";
+  $("#list").innerHTML=html||`<p class="empty">Hech narsa topilmadi. Qidiruvni qisqartiring yoki boshqa shaharni tanlang.</p>`;
+  $("#sub").textContent=`So‘nggi ${list.length} ta e’lon`;
+}
+function chips(){
+  const cnt={};DATA.forEach(v=>v.city&&(cnt[v.city]=(cnt[v.city]||0)+1));
+  const names=["",...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])];
+  $("#cities").innerHTML=names.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===S.city}">${c?esc(c):"Hammasi"}</button>`).join("");
 }
 $("#q").addEventListener("input",e=>{S.q=e.target.value;render()});
-$("#city").addEventListener("change",e=>{S.city=e.target.value;render()});
-$("#days").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;S.days=+c.dataset.d;
-  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));render()});
+$("#cities").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.city=b.dataset.c;chips();render()});
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a||!inTg)return;e.preventDefault();
   /^https:\/\/t\.me\//.test(a.href)?tg.openTelegramLink(a.href):tg.openLink(a.href)});
 
 fetch("vacancies.json?t="+Date.now()).then(r=>r.json()).then(j=>{
   DATA=(j.items||[]).map(v=>({...v,hay:norm([v.title,v.employer,v.city,v.address,v.text].join(" "))}));
-  const cnt={};DATA.forEach(v=>v.city&&(cnt[v.city]=(cnt[v.city]||0)+1));
-  $("#city").innerHTML=`<option value="">Shahar</option>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
-  $("#foot").textContent=j.updated?`Yangilangan: ${new Date(j.updated).toLocaleString()} · Manba: @${j.channel}`:"Ma’lumot hali yuklanmagan.";
+  chips();
+  $("#foot").textContent=j.updated?`Yangilangan: ${new Date(j.updated).toLocaleString()} · Manba: @${j.channel}`:"";
   render();
-}).catch(()=>{$("#list").innerHTML=`<p class="empty">Ma’lumotni yuklab bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.</p>`});
+}).catch(()=>{$("#sub").textContent="";$("#list").innerHTML=`<p class="empty">Ma’lumotni yuklab bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.</p>`});
 </script>
 </body>
 </html>
