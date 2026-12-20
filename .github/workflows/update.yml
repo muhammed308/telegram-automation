@@ -3,10 +3,11 @@ on:
   schedule:
     - cron: "15 */6 * * *"
   workflow_dispatch:
-  push:
-    paths: [scraper.py, .github/workflows/update.yml]
 permissions:
   contents: write
+concurrency:
+  group: update-vacancies
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -20,4 +21,8 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add docs/vacancies.json
-          git diff --cached --quiet || (git commit -m "Update vacancies" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update vacancies"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
