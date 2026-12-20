@@ -100,7 +100,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");i
 fetch("vacancies.json?t="+Date.now()).then(r=>r.json()).then(j=>{
   DATA=(j.items||[]).map(v=>({...v,hay:norm([v.title,v.employer,v.city,v.address,v.text].join(" "))}));
   const cnt={};DATA.forEach(v=>v.city&&(cnt[v.city]=(cnt[v.city]||0)+1));
-  $("#city").innerHTML=`<option value="">Barcha shaharlar</option>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
+  $("#city").innerHTML=`<option value="">Shahar</option>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
   $("#foot").textContent=j.updated?`Yangilangan: ${new Date(j.updated).toLocaleString()} · Manba: @${j.channel}`:"Ma’lumot hali yuklanmagan.";
   render();
 }).catch(()=>{$("#list").innerHTML=`<p class="empty">Ma’lumotni yuklab bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.</p>`});
