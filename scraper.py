@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Reads the public preview of a Telegram channel (t.me/s/<channel>) and writes the
-last 7 days of vacancy posts to docs/vacancies.json. No API keys, no AI, no cost."""
+newest vacancy posts to docs/vacancies.json. No API keys, no AI, no cost."""
 import json, re, sys, time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
 CHANNEL = "edustaffs"
-DAYS = 7
+LIMIT = 25                                               # how many vacancies to keep
 OUT = "docs/vacancies.json"
 SKIP_USERS = {"entrepreneur_j", "edustaffs", "edulink_ads", "eduuz", "cyberpolice_iiv"}
 KEYWORDS = ["vakansiya", "вакансия", "ish beruvchi", "ishga taklif", "ish haqi", "maosh", "maoş",
@@ -108,33 +108,30 @@ def fetch(before=None):
 
 
 def main():
-    cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
-    print("Cutoff (UTC):", cutoff.isoformat(timespec="seconds"))
     items, before = {}, None
     for page in range(1, 41):                 # at most 40 pages (~20 posts each)
         msgs = fetch(before).select("div.tgme_widget_message[data-post]")
         print(f"Page {page} (before={before}): {len(msgs)} posts")
         if not msgs:
             break
-        ids, oldest = [], None
+        ids = []
         for m in msgs:
             pid = int(m["data-post"].split("/")[1]); ids.append(pid)
             t = m.select_one("time[datetime]")
             if not t:
                 continue
             dt = datetime.fromisoformat(t["datetime"])
-            oldest = dt if oldest is None else min(oldest, dt)
-            if dt >= cutoff and (item := parse(m, pid, dt)):
+            if item := parse(m, pid, dt):
                 items[pid] = item
-        print(f"  oldest post on page: {oldest}, vacancies kept so far: {len(items)}")
-        if oldest and oldest < cutoff:
+        print(f"  vacancies found so far: {len(items)}")
+        if len(items) >= LIMIT:
             break
         before = min(ids); time.sleep(1)
     if not items:
         sys.exit("No vacancies found - keeping the previous file.")
-    data = sorted(items.values(), key=lambda v: v["date"], reverse=True)
+    data = sorted(items.values(), key=lambda v: v["date"], reverse=True)[:LIMIT]
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "channel": CHANNEL, "days": DAYS, "count": len(data), "items": data}
+           "channel": CHANNEL, "count": len(data), "items": data}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f"Saved {len(data)} vacancies")
